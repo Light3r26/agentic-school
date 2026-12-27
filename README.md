@@ -80,7 +80,7 @@ Le procedure comuni sono [`setup-studente`](.agents/skills/setup-studente/SKILL.
 
 ## Integrazioni
 
-L'elenco delle [integrazioni consigliate](docs/integrazioni.md) comprende [ClasseViva MCP](https://github.com/Light3r26/classeviva-mcp), nella versione sul profilo GitHub di Light3r26, e Teams. Disponibilità e configurazione dipendono dall'agente e dall'integrazione scelta: ogni integrazione va registrata secondo la configurazione dell'agente in uso (per un server MCP, la sua configurazione MCP).
+L'elenco delle [integrazioni consigliate](docs/integrazioni.md) comprende [ClasseViva MCP](https://github.com/Light3r26/classeviva-mcp), nella versione sul profilo GitHub di Light3r26, Teams e [Google Classroom MCP](https://github.com/Light3r26/google-classroom-mcp). Disponibilità e configurazione dipendono dall'agente e dall'integrazione scelta: ogni integrazione va registrata secondo la configurazione dell'agente in uso (per un server MCP, la sua configurazione MCP).
 
 ## Fonti e dati
 
