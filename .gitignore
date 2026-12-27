@@ -16,3 +16,7 @@ private-data/
 
 # Preferenze personali di pubblicazione
 /.pubblicazione-locale.md
+
+# Configurazione locale dei singoli agenti (non condivisa)
+/CLAUDE.local.md
+/.claude/settings.local.json
