@@ -5,5 +5,5 @@ Sono facoltative: verifica che siano adatte al tuo agente e segui le istruzioni 
 Le versioni consigliate qui sotto sono i fork mantenuti da [Light3r26](https://github.com/Light3r26) dei progetti originali di Maro314o, resi utilizzabili con agenti diversi; per la registrazione nel tuo agente segui il README del fork scelto.
 
 - **Agentic School**: questa base per l'assistente scolastico, disponibile in [Light3r26/agentic-school](https://github.com/Light3r26/agentic-school).
-- **ClasseViva MCP**: per collegare il registro, segui la procedura in [Light3r26/classeviva-mcp](https://github.com/Light3r26/classeviva-mcp); è un server MCP locale via stdio, registrabile nella configurazione MCP dell'agente in uso.
+- **ClasseViva MCP**: [Light3r26/classeviva-mcp](https://github.com/Light3r26/classeviva-mcp) — per collegare il registro, segui la procedura in quel repository; è un server MCP locale via stdio, registrabile nella configurazione MCP dell'agente in uso.
 - **Teams MCP**: per collegare Teams, segui la procedura in [Light3r26/teams-mcp](https://github.com/Light3r26/teams-mcp); è un server MCP locale via stdio, registrabile nella configurazione MCP dell'agente in uso.
