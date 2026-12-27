@@ -6,6 +6,20 @@ Questa guida riguarda chi modifica la base condivisa del progetto. Le istruzioni
 
 Mantieni poche guide e skill, con testo breve ma abbastanza preciso da permettere all'agente di svolgere i compiti previsti. Evita ripetizioni, file e rimandi non necessari; separa una procedura solo quando la distinzione facilita davvero l'uso o la manutenzione. La brevità non deve omettere informazioni necessarie né rendere ambigue le istruzioni.
 
+## Agnosticità rispetto all'agente
+
+Le istruzioni canoniche vivono in un solo file, `AGENTS.md`, e le skill condivise in una sola posizione, `.agents/skills/<nome>/SKILL.md` (frontmatter con `name` uguale al nome della cartella e `description`: è il contratto minimo comune agli agenti che supportano le skill). I file specifici di un singolo agente sono solo ingressi:
+
+- `CLAUDE.md` importa `AGENTS.md` con `@AGENTS.md`, per Claude Code;
+- `.github/copilot-instructions.md` rimanda ad `AGENTS.md`, per VS Code (Copilot);
+- `.claude/skills` e `.github/skills` sono collegamenti simbolici a `.agents/skills/`, per gli agenti che cercano le skill in quelle cartelle.
+
+Non duplicare regole in questi file, non creare copie delle skill in percorsi per-agente e non modificarle tramite quei percorsi: modifica sempre la posizione canonica. Una nuova skill si crea solo in `.agents/skills/`: i collegamenti esistenti la espongono automaticamente agli altri agenti. Codex, Cursor e OpenCode leggono `AGENTS.md` e `.agents/skills/` direttamente e non richiedono un file aggiuntivo. Se un agente non supporta collegamenti simbolici (per esempio un clone Windows senza quella capacità), la scoperta automatica può mancare: il ripiego previsto è leggere direttamente `AGENTS.md` e il `SKILL.md` pertinente, come già indicato in `AGENTS.md`.
+
+Nelle guide e nelle skill non usare nomi, sintassi o strumenti proprietari di un singolo agente — per esempio invocazioni di skill con una sintassi specifica, nomi di strumenti di un'applicazione, pannelli o comandi propri di un agente — quando descrivono un'operazione che l'utente o un agente qualsiasi deve poter svolgere. Descrivi la capacità in modo generico («apri nel browser locale», «usa gli strumenti disponibili») e indica il ripiego se la capacità manca (leggi il file, mostra percorso o collegamento all'utente, dichiara il limite). I nomi degli agenti si possono citare nella tabella di compatibilità del README e in questa guida, che documenta anche gli esempi da evitare. Un eventuale `agents/openai.yaml` accanto a una skill è metadato facoltativo dell'interfaccia di Codex: non è richiesto dagli altri agenti e non è la fonte delle istruzioni, che restano nel `SKILL.md`.
+
+Non committare configurazioni locali di un singolo agente (percorsi assoluti, registrazioni MCP personali, impostazioni nella home): `CLAUDE.local.md` e `.claude/settings.local.json` sono ignorati da Git per questo motivo.
+
 ## Verifica delle modifiche
 
 Prima di considerare conclusa una modifica, verifica il comportamento interessato con scenari ripetibili e dati fittizi, inclusi i casi in cui mancano fonti o integrazioni. Quando utile, prova anche il flusso su una configurazione scolastica reale, scelta dal suo proprietario, per individuare problemi che gli esempi non mostrano.
